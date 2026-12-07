@@ -74,8 +74,8 @@ export function shopOrderEmail(payment: Record<string, unknown>): { subject: str
 <h3 style="margin:16px 0 6px">Ship to</h3>
 <table style="border-collapse:collapse;width:100%">${rows.filter((r) => r[1].replace(/<[^>]+>|&middot;|\s/g, "")).map(([k, v]) => `<tr><td style="padding:6px 10px 6px 0;color:#6f6058;vertical-align:top;white-space:nowrap">${k}</td><td style="padding:6px 0">${v}</td></tr>`).join("")}</table>
 <p style="margin:20px 0"><a href="https://dashboard.razorpay.com/app/payments/${esc(payment.id)}" style="background:#3b2014;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none">Open in Razorpay</a></p>
-<p style="color:#6f6058;font-size:12px">Please pack and dispatch within 1&ndash;3 working days, then send the tracking link to the customer on WhatsApp.</p></div>`;
-  const text = [`New paid order: ${inr}`, "", "Items:", ...items.map((i) => "- " + i), "", `Name: ${n.name ?? ""}`, `Mobile: ${phone}`, `Email: ${n.email || payment.email || ""}`, `Address: ${n.address ?? ""}, ${n.city ?? ""} ${n.pincode ?? ""}`, n.note ? `Note: ${n.note}` : "", `Payment: ${payment.id} (${payment.method})`].filter((l) => l !== "").join("\n");
+<p style="color:#6f6058;font-size:12px">Please pack and dispatch within 1&ndash;3 working days, then send the tracking link to the customer on WhatsApp.<br>Sarava Parihaara &middot; GSTIN 22BNDPK4449L1ZW &middot; amount includes GST</p></div>`;
+  const text = [`New paid order: ${inr}`, "", "Items:", ...items.map((i) => "- " + i), "", `Name: ${n.name ?? ""}`, `Mobile: ${phone}`, `Email: ${n.email || payment.email || ""}`, `Address: ${n.address ?? ""}, ${n.city ?? ""} ${n.pincode ?? ""}`, n.note ? `Note: ${n.note}` : "", `Payment: ${payment.id} (${payment.method})`, "", "Sarava Parihaara - GSTIN 22BNDPK4449L1ZW - amount includes GST"].filter((l) => l !== "").join("\n");
   return { subject, html, text };
 }
 async function sendShopOrderEmail(payment: Record<string, unknown>): Promise<boolean> {
